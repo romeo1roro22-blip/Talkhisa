@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>التلخيصة | Al-Talkhisa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1E2C;--ink:#EAF1F4;--mut:#8FA6B2;--line:#1F3A4B;--acc:#F6C25B;--sur:#10293A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Cairo,system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#splash{position:fixed;inset:0;z-index:50;background:#0A1E2C;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .7s,visibility .7s;direction:ltr}
+#splash.out{opacity:0;visibility:hidden}
+#splash .mark{font:700 clamp(52px,16vw,100px)/1.2 "Reem Kufi",Cairo,sans-serif;color:var(--acc)}
+#splash .latin{font:500 18px/1 "Reem Kufi",Cairo,sans-serif;letter-spacing:.35em;margin-left:.35em}
+#splash svg{width:min(320px,70vw);margin:22px 0 8px}
+#splash path{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:d 1.6s .3s forwards}
+#splash .dev{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0));opacity:0;animation:f .9s 1.5s forwards}
+#splash small{display:block;color:var(--mut);font-size:13px}#splash b{font:600 19px Cairo,sans-serif}
+@keyframes d{to{stroke-dashoffset:0}}@keyframes f{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash path{animation:none;stroke-dashoffset:0}#splash .dev{animation:none;opacity:1}}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font:700 32px/1 "Reem Kufi",Cairo,sans-serif;margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;padding:4px 12px;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#0A1E2C;font-weight:700}
+.tabs{display:flex;gap:20px;margin:16px 0 8px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;font:700 18px Cairo,sans-serif;color:var(--mut);padding:2px 0}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--acc)}
+.bar{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin:6px 0}.bar .g{flex:1}
+.gh{background:var(--sur);border:1px solid var(--line);border-radius:999px;padding:3px 13px;font-size:14px}
+input{width:100%;background:var(--sur);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+.btn{background:var(--acc);color:#0A1E2C;border:0;border-radius:10px;padding:9px 18px;font-weight:700}
+.panel{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+h2{margin:26px 0 0;padding-bottom:5px;border-bottom:2px solid var(--acc);font:700 19px Cairo,sans-serif}
+h2.new{color:var(--acc)}
+.e{margin:16px 0;padding:2px 12px;border-inline-start:4px solid var(--line)}
+.e.n{border-color:var(--acc)}
+.e h3{margin:0;font:700 17px/1.5 Cairo,sans-serif}.e h3 small{display:block;font:500 13px Cairo,sans-serif;color:var(--mut)}
+.e p{margin:3px 0}.e .en{direction:ltr;text-align:left;color:var(--mut);font-size:15px}
+.e a{color:var(--acc);font-size:13px}
+.tag{font-size:12px;color:var(--acc);margin-inline-start:6px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:13px;text-align:center}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="splash"><div class="mark">التلخيصة</div><div class="latin">AL-TALKHISA</div>
+<svg viewBox="0 0 320 40" aria-hidden="true"><path d="M0 20 H110 L125 4 L145 36 L160 12 L170 20 H320"/></svg>
+<div class="dev"><small>تطوير · Developed by</small><b>ارميا اندريا · Armia Andrea</b></div></div>
+
+<div class="wrap">
+<header><h1>التلخيصة</h1>
+<div class="seg" id="lang"><button data-l="ar">عربي</button><button data-l="both" aria-pressed="true">AR+EN</button><button data-l="en">EN</button></div></header>
+<div id="setup" class="panel" hidden>
+ <b>مفتاح Anthropic · API key</b>
+ <p style="color:var(--mut);font-size:14px;margin:4px 0">اعمله من console.anthropic.com وحطه هنا مرة واحدة. بيتحفظ على موبايلك بس. · Create one at console.anthropic.com. It stays on this phone only.</p>
+ <input id="key" type="password" placeholder="sk-ant-..." autocomplete="off" aria-label="API key">
+ <button class="btn" id="save">حفظ · Save</button>
+</div>
+<div class="tabs"><button data-t="dec" aria-selected="true">القرارات · Decisions</button><button data-t="world" aria-selected="false">العالم · World</button></div>
+<div class="bar"><span class="g" id="st" aria-live="polite"></span><button class="gh" id="rf">تحديث · Refresh</button><button class="gh" id="gear" aria-label="الإعدادات · Settings">⚙</button></div>
+<input id="q" placeholder="ابحث في الأرشيف · Search the archive" aria-label="بحث">
+<div id="out"></div>
+<footer>التلخيصة · Al-Talkhisa — تطوير <b>ارميا اندريا</b> · Developed by <b>Armia Andrea</b></footer>
+</div>
+
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const iso=d=>d.toLocaleDateString("en-CA");
+let db=LS.get("nabdh.db",{dec:[],days:{},world:{}}),key=LS.get("nabdh.key",""),tab="dec",lang="both",busy=false;
+const prevOpen=LS.get("nabdh.last",0),session=Date.now(),today=iso(new Date());
+const save=()=>LS.set("nabdh.db",db);
+const hash=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))|0;return String(x)};
+
+async function ai(prompt){
+  let msgs=[{role:"user",content:prompt}],txt="";
+  for(let n=0;n<4;n++){
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:4000,tools:[{type:"web_search_20250305",name:"web_search",max_uses:6}],messages:msgs})});
+    const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+    txt=j.content.filter(b=>b.type==="text").map(b=>b.text).join("");
+    if(j.stop_reason!=="pause_turn")break;
+    msgs=[msgs[0],{role:"assistant",content:j.content}];
+  }
+  const a=txt.indexOf("{"),b=txt.lastIndexOf("}");if(a<0)throw new Error("bad reply");
+  return JSON.parse(txt.slice(a,b+1));
+}
+const J='Return ONLY JSON with no code fence. Never invent anything: if nothing is found return {"items":[]}. ';
+async function fetchDay(d){
+  const v=await ai("Search the web for official decisions issued in Egypt on "+d+" by Egyptian ministries and the Cabinet (ministerial decrees, cabinet and prime minister resolutions, new rules, prices, appointments). Cover every ministry you find, one item per decision, max 15. "+J+'Format: {"items":[{"ministry_ar":"","ministry_en":"","title_ar":"","title_en":"","sum_ar":"1-2 sentences","sum_en":"1-2 sentences","url":"https://..."}]}');
+  let add=0;
+  for(const i of v.items||[]){
+    const id=hash(d+(i.ministry_ar||"")+(i.title_ar||""));
+    if(db.dec.some(x=>x.id===id))continue;
+    db.dec.push({id,date:d,addedAt:Date.now(),ministry_ar:String(i.ministry_ar||""),ministry_en:String(i.ministry_en||""),title_ar:String(i.title_ar||""),title_en:String(i.title_en||""),sum_ar:String(i.sum_ar||""),sum_en:String(i.sum_en||""),url:String(i.url||"")});add++;
+  }
+  return add;
+}
+async function fetchWorld(){
+  const v=await ai("Search the web for the most important world news on "+today+" across all regions (Middle East, Europe, Americas, Asia, Africa). 12 to 16 items. "+J+'Format: {"items":[{"region_ar":"","region_en":"","title_ar":"","title_en":"","sum_ar":"1-2 sentences","sum_en":"1-2 sentences","url":"https://..."}]}');
+  db.world[today]=(v.items||[]).map(i=>({region_ar:String(i.region_ar||""),region_en:String(i.region_en||""),title_ar:String(i.title_ar||""),title_en:String(i.title_en||""),sum_ar:String(i.sum_ar||""),sum_en:String(i.sum_en||""),url:String(i.url||"")}));
+  Object.keys(db.world).sort().slice(0,-7).forEach(k=>delete db.world[k]);
+}
+
+async function run(force){
+  if(busy)return;if(!key){$("setup").hidden=false;return}
+  busy=true;let fail=0;
+  const days=[];const s=new Date(prevOpen?Math.max(prevOpen,Date.now()-6*864e5):Date.now()-864e5);
+  for(let t=new Date(s);iso(t)<=today;t.setDate(t.getDate()+1))days.push(iso(t));
+  for(let t=new Date(Date.now()-6*864e5),i=0;i<7&&prevOpen;i++,t.setDate(t.getDate()+1)){const d=iso(t);if(!db.days[d]&&d<today&&!days.includes(d))days.push(d)}
+  days.sort();
+  for(const d of days){
+    if(!force&&d<today&&db.days[d])continue;
+    $("st").textContent="بنفحص قرارات "+d+" · Checking "+d+"…";
+    try{await fetchDay(d);if(d<today)db.days[d]=1;save();render()}catch(e){fail++;$("st").textContent="خطأ · Error: "+e.message}
+  }
+  if(!db.world[today]||force){$("st").textContent="بنجمع أخبار العالم · Gathering world news…";try{await fetchWorld();save()}catch(e){fail++}}
+  if(!fail){LS.set("nabdh.last",session);$("st").textContent="اتحدّث · Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
+  busy=false;render();
+}
+
+function card(i,isNew){
+  const e=el("div","e"+(isNew?" n":""));
+  const nm=lang==="en"?(i.ministry_en||i.region_en):(i.ministry_ar||i.region_ar);
+  const h=el("h3",null,lang==="en"?i.title_en:i.title_ar);
+  if(nm)h.prepend(el("small",null,nm+(lang==="both"&&(i.ministry_en||i.region_en)?" · "+(i.ministry_en||i.region_en):"")));
+  if(lang==="both"&&i.title_en)h.appendChild(el("small",null,i.title_en));
+  e.appendChild(h);
+  if(lang!=="en"&&i.sum_ar)e.appendChild(el("p",null,i.sum_ar));
+  if(lang!=="ar"&&i.sum_en)e.appendChild(el("p","en",i.sum_en));
+  if(/^https?:\/\//.test(i.url)){const a=el("a",null,"المصدر · Source");a.href=i.url;a.target="_blank";a.rel="noopener noreferrer";e.appendChild(a)}
+  return e;
+}
+const sec=(o,t,c)=>o.appendChild(el("h2",c,t));
+function render(){
+  const o=$("out");o.textContent="";const q=$("q").value.trim().toLowerCase();
+  $("q").hidden=tab!=="dec";
+  if(tab==="world"){
+    const w=db.world[today]||[];if(!w.length)o.appendChild(el("p","bar","لسه مفيش أخبار · Nothing yet"));
+    const g={};w.forEach(i=>(g[(i.region_ar||"")+"|"+(i.region_en||"")]=g[(i.region_ar||"")+"|"+(i.region_en||"")]||[]).push(i));
+    Object.entries(g).forEach(([k,a])=>{const [ar,en]=k.split("|");sec(o,lang==="en"?en:ar+(lang==="both"&&en?" · "+en:""));a.forEach(i=>o.appendChild(card({...i,region_ar:"",region_en:""})))});
+    return;
+  }
+  const m=i=>!q||JSON.stringify(i).toLowerCase().includes(q);
+  const all=db.dec.filter(m).sort((a,b)=>b.date.localeCompare(a.date)||b.addedAt-a.addedAt);
+  const nw=all.filter(i=>i.addedAt>prevOpen&&prevOpen>0),old=all.filter(i=>!(i.addedAt>prevOpen&&prevOpen>0));
+  if(!all.length)o.appendChild(el("p","bar",busy?"بنجمع القرارات… · Collecting…":"لسه مفيش قرارات متخزنة · No saved decisions yet"));
+  if(nw.length){sec(o,"جديد من آخر مرة فتحت · New since your last visit ("+nw.length+")","new");nw.forEach(i=>o.appendChild(card(i,true)))}
+  let last="";old.forEach(i=>{if(i.date!==last){last=i.date;sec(o,i.date)}o.appendChild(card(i,false))});
+}
+$("save").onclick=()=>{const k=$("key").value.trim();if(!k)return;key=k;LS.set("nabdh.key",k);$("key").value="";$("setup").hidden=true;run()};
+$("gear").onclick=()=>{$("setup").hidden=!$("setup").hidden};
+$("rf").onclick=()=>run(true);
+$("q").oninput=render;
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()});
+document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll("#lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+let started=false;const go=()=>{$("splash").classList.add("out");if(!started){started=true;run()}};
+setTimeout(go,3400);$("splash").onclick=go;
+render();
+</script>
+</body>
+</html>
